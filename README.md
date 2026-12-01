@@ -34,9 +34,9 @@ The number of undecayed nuclei decreases exponentially with time.
 
 The radioactive decay equation is:
 
-$$\[
+$$[
 N(t)=N_0e^{-\lambda t}
-\]$$
+]$$
 
 Where:
 
@@ -50,9 +50,9 @@ Where:
 
 The decay constant is related to the half-life:
 
-$$\[
+$$[
 \lambda=\frac{\ln 2}{T_{1/2}}
-\]$$
+]$$
 
 ### 2. Monte Carlo Model
 
@@ -60,9 +60,9 @@ The Monte Carlo simulation uses random numbers to determine whether individual n
 
 The decay probability is calculated using:
 
-\[
+$$[
 p=1-e^{-\lambda\Delta t}
-\]
+]$$
 
 This approach allows the simulation to represent the stochastic nature of radioactive decay.
 
