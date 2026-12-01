@@ -34,25 +34,25 @@ The number of undecayed nuclei decreases exponentially with time.
 
 The radioactive decay equation is:
 
-\[
+$$\[
 N(t)=N_0e^{-\lambda t}
-\]
+\]$$
 
 Where:
 
 | Symbol | Description |
 |---|---|
-| \(N(t)\) | Number of remaining nuclei |
-| \(N_0\) | Initial number of nuclei |
-| \(\lambda\) | Decay constant |
-| \(t\) | Time |
-| \(e\) | Euler's number |
+| $$\(N(t)\)$$ | Number of remaining nuclei |
+| $$\(N_0\)$$ | Initial number of nuclei |
+| $$\(\lambda\)$$ | Decay constant |
+| $$\(t\)$$ | Time |
+| $$\(e\)$$ | Euler's number |
 
 The decay constant is related to the half-life:
 
-\[
+$$\[
 \lambda=\frac{\ln 2}{T_{1/2}}
-\]
+\]$$
 
 ### 2. Monte Carlo Model
 
