@@ -13,6 +13,10 @@ A computational physics project that models radioactive decay using mathematical
 
 ## 📖 About the Project
 
+<p align="center">
+  <img src="assets/MiraiPRPR.gif" width="25%">
+</p>
+
 **Project Misuzu - Fismod** is a computational physics project developed to simulate and analyze the radioactive decay process.
 
 The project begins with an analytical model based on the exponential decay equation and will be extended using the Monte Carlo method to simulate the probabilistic nature of radioactive decay.
