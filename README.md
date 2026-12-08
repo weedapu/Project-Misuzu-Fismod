@@ -73,35 +73,6 @@ This approach allows the simulation to represent the stochastic nature of radioa
 - **Development Environment:** Visual Studio Code
 - **Version Control:** Git and GitHub
 
-## 📊 Simulation Parameters
-
-The initial simulation uses the following parameters:
-
-| Parameter | Value |
-|---|---:|
-| Initial nuclei $$\(N_0\)$$ | 1,000 |
-| Half-life $$\(T_{1/2}\)$$ | 10 seconds |
-| Decay constant $$\(\lambda\)$$ | 0.069315 s⁻¹ |
-| Simulation duration | 50 seconds |
-| Time interval $$\(\Delta t\)$$ | 1 second |
-
-## 📂 Project Structure
-
-```text
-Project-Misuzu-Fismod/
-│
-├── main.jl
-├── Project.toml
-├── Manifest.toml
-│
-├── radioactive_decay.png
-├── monte_carlo_comparison.png
-│
-└── README.md
-```
-
-## 🚀 Getting Started
-
 ### Requirements
 
 - Julia installed on your computer.
