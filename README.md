@@ -1,5 +1,10 @@
 # ☢️ Project Misuzu - Fismod
 
+<p align="center">
+  <img src="assets/cbcc40b2d38e0d9286ed863baa843a217703d38c.png" width="25%">
+  <img src="assets/misuzupeek.png" width="25%">
+</p>             
+
 ### Radioactive Decay Simulation Using Julia
 
 A computational physics project that models radioactive decay using mathematical equations and numerical simulation with the Julia programming language.
