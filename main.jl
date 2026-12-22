@@ -1,4 +1,3 @@
-
 # ==========================================
 # PROJECT MISUZU - FISMOD
 # Radioactive Decay Simulation
@@ -381,6 +380,69 @@ probabilities = [
     for k in k_values
 ]
 
+
+# ==========================================
+# POISSON DISTRIBUTION
+# ==========================================
+
+function poisson_pmf(mu, kmax)
+
+    probabilities = zeros(kmax + 1)
+
+    # Probabilitas awal P(0)
+    probabilities[1] = exp(-mu)
+
+    # Menghitung probabilitas berikutnya
+    for k in 1:kmax
+
+        probabilities[k+1] =
+            probabilities[k] * mu / k
+
+    end
+
+    return probabilities
+
+end
+
+
+# Parameter Poisson
+mu = N0 * q
+
+# Menghitung distribusi Poisson
+k_values_poisson = 0:70
+
+poisson_prob = poisson_pmf(mu, 70)
+
+
+# ==========================================
+# BINOMIAL VS POISSON
+# ==========================================
+
+p7 = plot(
+    k_values,
+    probabilities,
+    seriestype = :sticks,
+    label = "Binomial",
+    linewidth = 2,
+    xlabel = "Remaining Atoms",
+    ylabel = "Probability",
+    title = "Binomial vs Poisson Distribution",
+    xlims = (15, 55)
+)
+
+plot!(
+    p7,
+    k_values_poisson,
+    poisson_prob,
+    seriestype = :scatter,
+    markersize = 3,
+    label = "Poisson"
+)
+
+display(p7)
+
+savefig(p7, "binomial_vs_poisson.png")
+
 # ==========================================
 # IMPROVED BINOMIAL VISUALIZATION
 # ==========================================
@@ -439,3 +501,168 @@ scatter!(
 display(p6)
 
 savefig(p6, "monte_carlo_vs_binomial.png")
+
+
+
+# ==========================================
+# TAHAP 5: QUANTITATIVE VALIDATION
+# ==========================================
+
+# Parameter distribusi
+q = exp(-lambda * 50)
+mu = N0 * q
+
+# ------------------------------------------
+# 1. BINOMIAL DISTRIBUTION
+# ------------------------------------------
+
+function binomial_distribution(n, q)
+
+    probabilities = zeros(n + 1)
+
+    # Probabilitas P(0)
+    probabilities[1] = (1 - q)^n
+
+    # Menghitung probabilitas berikutnya
+    for k in 0:n-1
+
+        probabilities[k+2] =
+            probabilities[k+1] *
+            ((n-k)/(k+1)) *
+            (q/(1-q))
+
+    end
+
+    return probabilities
+
+end
+
+
+# ------------------------------------------
+# 2. POISSON DISTRIBUTION
+# ------------------------------------------
+
+function poisson_distribution(mu, nmax)
+
+    probabilities = zeros(nmax + 1)
+
+    # Probabilitas P(0)
+    probabilities[1] = exp(-mu)
+
+    for k in 1:nmax
+
+        probabilities[k+1] =
+            probabilities[k] * mu/k
+
+    end
+
+    return probabilities
+
+end
+
+
+# Membuat kedua distribusi
+binomial_prob = binomial_distribution(N0, q)
+
+poisson_prob = poisson_distribution(mu, N0)
+
+
+# ------------------------------------------
+# 3. MENGHITUNG STATISTIK
+# ------------------------------------------
+
+k = collect(0:N0)
+
+# Mean
+mean_binomial = sum(k .* binomial_prob)
+mean_poisson = sum(k .* poisson_prob)
+
+# Variance
+var_binomial = sum(
+    (k .- mean_binomial).^2 .* binomial_prob
+)
+
+var_poisson = sum(
+    (k .- mean_poisson).^2 .* poisson_prob
+)
+
+
+# ------------------------------------------
+# 4. TOTAL VARIATION DISTANCE
+# ------------------------------------------
+
+tvd = 0.5 * sum(abs.(
+    binomial_prob .- poisson_prob
+))
+
+
+# ------------------------------------------
+# 5. MENAMPILKAN HASIL
+# ------------------------------------------
+
+println("\n=== STAGE 5: STATISTICAL VALIDATION ===")
+
+println("\n--- MEAN ---")
+println("Binomial : ", mean_binomial)
+println("Poisson  : ", mean_poisson)
+
+println("\n--- VARIANCE ---")
+println("Binomial : ", var_binomial)
+println("Poisson  : ", var_poisson)
+
+println("\n--- TOTAL VARIATION DISTANCE ---")
+println("TVD : ", tvd)
+
+println("\n--- NORMALIZATION ---")
+println("Binomial : ", sum(binomial_prob))
+println("Poisson  : ", sum(poisson_prob))
+
+
+
+# ==========================================
+# VISUALIZATION
+# ==========================================
+
+p8 = plot(
+    0:70,
+    binomial_prob[1:71],
+    seriestype = :sticks,
+    label = "Binomial",
+    linewidth = 2,
+    xlabel = "Remaining Atoms",
+    ylabel = "Probability",
+    title = "Binomial vs Poisson Validation",
+    xlims = (10, 55)
+)
+
+plot!(
+    p8,
+    0:70,
+    poisson_prob[1:71],
+    seriestype = :scatter,
+    markersize = 3,
+    label = "Poisson"
+)
+
+display(p8)
+
+savefig(p8, "distribution_validation.png")
+
+
+# Grafik selisih probabilitas
+p9 = plot(
+    0:70,
+    abs.(
+        binomial_prob[1:71] .-
+        poisson_prob[1:71]
+    ),
+    label = "Absolute Difference",
+    linewidth = 2,
+    xlabel = "Remaining Atoms",
+    ylabel = "Absolute Probability Difference",
+    title = "Binomial-Poisson Difference"
+)
+
+display(p9)
+
+savefig(p9, "probability_difference.png")
