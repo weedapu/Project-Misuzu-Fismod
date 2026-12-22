@@ -1,8 +1,8 @@
 # Project Misuzu - Fismod
 
 <p align="center">
-  <img assets="results/cbcc40b2d38e0d9286ed863baa843a217703d38c.png" width="400">
-  <img assets="results/misuzupeek.png" width="400">
+  <img src="assets/cbcc40b2d38e0d9286ed863baa843a217703d38c.png" width="200">
+  <img src="assets/misuzupeek.png" width="200">
 </p>
 
 **Radioactive Decay Simulation Using Julia**
