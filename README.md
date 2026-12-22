@@ -1,137 +1,110 @@
-# ☢️ Project Misuzu - Fismod
+# Project Misuzu - Fismod
 
-<p align="center">
-  <img src="assets/cbcc40b2d38e0d9286ed863baa843a217703d38c.png" width="25%">
-  <img src="assets/misuzupeek.png" width="25%">
-</p>             
+**Radioactive Decay Simulation Using Julia**
 
-### Radioactive Decay Simulation Using Julia
+Project Misuzu is an educational computational-physics project that studies radioactive decay using an analytical exponential model and stochastic Monte Carlo simulations. It compares simulation results with theoretical statistical distributions.
 
-A computational physics project that models radioactive decay using mathematical equations and numerical simulation with the Julia programming language.
+## Objectives
 
----
+- Implement the exponential radioactive-decay model.
+- Simulate individual nuclear decay events using Monte Carlo sampling.
+- Repeat simulations to estimate the ensemble mean and standard deviation.
+- Examine the distribution of surviving nuclei using a histogram and the binomial model.
+- Compare the binomial distribution with its Poisson approximation using quantitative measures.
 
-## 📖 About the Project
+## Physical and statistical model
 
-<p align="center">
-  <img src="assets/MiraiPRPR.gif" width="25%">
-</p>
+The analytical expectation for the number of surviving nuclei is
 
-**Project Misuzu - Fismod** is a computational physics project developed to simulate and analyze the radioactive decay process.
+\[
+N(t)=N_0 e^{-\lambda t}, \qquad \lambda=\frac{\ln 2}{T_{1/2}}.
+\]
 
-The project begins with an analytical model based on the exponential decay equation and will be extended using the Monte Carlo method to simulate the probabilistic nature of radioactive decay.
+For a time step \(\Delta t\), the probability that a nucleus decays during that step, conditional on still being undecayed at its beginning, is
 
-The main goal is to understand the relationship between theoretical physics, mathematical modeling, and computational simulation.
+\[
+p_{\mathrm{decay}}=1-e^{-\lambda\Delta t}.
+\]
 
-## 🎯 Project Objectives
+At a fixed observation time \(t\), each initial nucleus independently survives with probability \(q=e^{-\lambda t}\). Therefore the exact distribution of the number of surviving nuclei is
 
-- Understand the mathematical model of radioactive decay.
-- Implement exponential decay equations using Julia.
-- Simulate radioactive decay using the Monte Carlo method.
-- Compare analytical and numerical simulation results.
-- Analyze the accuracy and statistical behavior of simulations.
-- Develop programming skills for computational physics.
+\[
+N(t)\sim\operatorname{Binomial}(N_0,q).
+\]
 
-## 🧪 Physics Background
+Its mean and variance are \(N_0q\) and \(N_0q(1-q)\), respectively. A Poisson distribution with parameter \(\mu=N_0q\) provides an approximation when \(N_0\) is large and \(q\) is small.
 
-Radioactive decay describes the spontaneous transformation of unstable atomic nuclei.
+## Project structure
 
-The number of undecayed nuclei decreases exponentially with time.
-
-### 1. Analytical Model
-
-The radioactive decay equation is:
-
-$$\
-N(t)=N_0e^{-\lambda t}
-\$$
-
-Where:
-
-| Symbol | Description |
-|---|---|
-| $$\(N(t)\)$$ | Number of remaining nuclei |
-| $$\(N_0\)$$ | Initial number of nuclei |
-| $$\(\lambda\)$$ | Decay constant |
-| $$\(t\)$$ | Time |
-| $$\(e\)$$ | Euler's number |
-
-The decay constant is related to the half-life:
-
-$$\
-\lambda=\frac{\ln 2}{T_{1/2}}
-\$$
-
-### 2. Monte Carlo Model
-
-The Monte Carlo simulation uses random numbers to determine whether individual nuclei decay during a given time interval.
-
-The decay probability is calculated using:
-
-$$\
-p=1-e^{-\lambda\Delta t}
-\$$
-
-This approach allows the simulation to represent the stochastic nature of radioactive decay.
-
-## 🛠️ Technologies
-
-- **Programming Language:** Julia
-- **Visualization:** Plots.jl
-- **Random Simulation:** Random.jl
-- **Development Environment:** Visual Studio Code
-- **Version Control:** Git and GitHub
-
-### Requirements
-
-- Julia installed on your computer.
-- Visual Studio Code (recommended).
-- Git (optional, for version control).
-
-### Installation
-
-Clone this repository:
-
-```bash
-git clone https://github.com/weedapu/Project-Misuzu-Fismod.git
+```text
+Project-Misuzu-Fismod/
+├── src/
+│   ├── analytical.jl
+│   ├── monte_carlo.jl
+│   ├── statistics.jl
+│   └── distributions.jl
+├── results/                 # Generated plots
+├── assets/                  # README images
+├── main.jl                  # Main program
+├── Project.toml              # Julia dependencies
+├── Manifest.toml             # Locked dependency versions
+└── README.md
 ```
 
-Enter the project directory:
+## Requirements
 
-```bash
-cd Project-Misuzu-Fismod
-```
+- Julia (1.9 or newer recommended)
+- Internet access on first setup to install package dependencies
 
-Activate the Julia environment and install dependencies:
+## Installation and execution
+
+1. Clone or download this repository.
+2. Open a terminal in the project directory.
+3. Start Julia and run:
 
 ```julia
 using Pkg
 Pkg.activate(".")
 Pkg.instantiate()
-```
-
-If the environment does not yet contain Plots.jl, install it using:
-
-```julia
-Pkg.add("Plots")
-```
-
-### Run the Simulation
-
-Execute the main program:
-
-```julia
 include("main.jl")
 ```
 
-## 📚 Learning Topics
+The program uses a fixed random seed (`42`) so that the Monte Carlo results are reproducible for the same Julia/package environment.
 
-This project explores several topics in physics and computational science:
+## Main parameters
 
-- Radioactive decay and nuclear physics.
-- Differential equations.
-- Exponential functions.
-- Probability and statistics.
-- Monte Carlo methods.
-- Numerical modeling.
-- Scientific data visualization.
+The default parameters are defined near the top of `main.jl`:
+
+| Parameter | Default | Meaning |
+|---|---:|---|
+| `N0` | 1000 | Initial number of nuclei |
+| `HALF_LIFE` | 10.0 s | Half-life |
+| `DT` | 0.5 s | Simulation time step |
+| `TMAX` | 50.0 s | Simulation end time |
+| `M` | 1000 | Number of independent trials |
+| `OBSERVATION_TIME` | 50.0 s | Time used for distribution analysis |
+
+`TMAX` must be an integer multiple of `DT`, and `OBSERVATION_TIME` must lie on the simulation time grid.
+
+## Outputs
+
+Running `main.jl` generates plots in `results/`, including:
+
+- `radioactive_decay.png`
+- `repeated_monte_carlo.png`
+- `individual_trials.png`
+- `decay_distribution.png`
+- `binomial_distribution.png`
+- `monte_carlo_vs_binomial.png`
+- `binomial_vs_poisson.png`
+- `probability_difference.png`
+
+The terminal reports the ensemble statistics, relative error, distribution means and variances, normalization checks, and total variation distance.
+
+## Scope and limitations
+
+This is an educational model. It assumes identical, independent nuclei with a constant decay rate and does not model daughter-nucleus dynamics, detector efficiency, background radiation, or interactions between nuclei. The Poisson distribution is an approximation; the binomial distribution is the exact fixed-time survival-count model under the assumptions above.
+
+## License
+
+Add the license required by your course or choose an open-source license before public redistribution.
