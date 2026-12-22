@@ -16,9 +16,9 @@ Project Misuzu is an educational computational-physics project that studies radi
 
 The analytical expectation for the number of surviving nuclei is
 
-$$\[
+$$\
 N(t)=N_0 e^{-\lambda t}, \qquad \lambda=\frac{\ln 2}{T_{1/2}}.
-\]$$
+\$$
 
 For a time step \(\Delta t\), the probability that a nucleus decays during that step, conditional on still being undecayed at its beginning, is
 
